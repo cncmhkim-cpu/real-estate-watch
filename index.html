@@ -22,18 +22,13 @@
     --text-muted: #6b7280;
     --border: #e5e7eb;
     --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
     --apt-badge: #0f766e;
     --apt-bg: #f0fdfa;
     --fac-badge: #4338ca;
     --fac-bg: #eef2ff;
     --auc-hot: #dc2626;
     --auc-hot-bg: #fef2f2;
-    --auc-warm: #d97706;
-    --auc-warm-bg: #fffbeb;
-    --ok-text: #15803d;
-    --ok-bg: #f0fdf4;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -45,17 +40,12 @@
       --text-muted: #94a3b8;
       --border: #2a303c;
       --accent: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
       --apt-badge: #2dd4bf;
       --apt-bg: rgba(20, 184, 166, 0.14);
       --fac-badge: #a5b4fc;
       --fac-bg: rgba(99, 102, 241, 0.14);
       --auc-hot: #f87171;
       --auc-hot-bg: rgba(239, 68, 68, 0.14);
-      --auc-warm: #fbbf24;
-      --auc-warm-bg: rgba(245, 158, 11, 0.14);
-      --ok-text: #4ade80;
-      --ok-bg: rgba(34, 197, 94, 0.12);
       --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
   }
@@ -67,72 +57,45 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.45;
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
   }
 
   .wrap {
-    max-width: 1080px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
   }
 
   header {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .top-row {
     display: flex;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
   }
-  .title-block h1 {
+  .top-row h1 {
     margin: 0;
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
-  .title-block .sub {
-    margin-top: 3px;
-    font-size: 12.5px;
+  .top-row .sub {
+    font-size: 11.5px;
     color: var(--text-muted);
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
   }
-
-  .summary-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .stat-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    box-shadow: var(--shadow);
-  }
-  .stat-label {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-  .stat-val {
-    margin-top: 2px;
-    font-size: 17px;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
-  }
-  .stat-val.hot { color: var(--auc-hot); }
 
   .tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding-bottom: 2px;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -141,13 +104,12 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-sub);
-    padding: 7px 13px;
+    padding: 5px 11px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.15s ease;
   }
   .tab-btn.active {
     background: var(--text);
@@ -155,129 +117,174 @@
     border-color: var(--text);
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
   @media (min-width: 780px) {
-    .grid {
+    .list {
+      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
+      gap: 10px;
     }
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
+    border-radius: 13px;
     box-shadow: var(--shadow);
+    overflow: hidden;
     min-width: 0;
   }
-  .card-head {
+
+  .card-summary {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 11px 13px;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
   }
-  .badges {
+  .sum-left {
+    min-width: 0;
+    flex: 1;
+  }
+  .sum-badges {
     display: flex;
+    align-items: center;
+    gap: 5px;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 6px;
+    margin-bottom: 3px;
   }
   .badge {
     display: inline-flex;
     align-items: center;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    border-radius: 5px;
     letter-spacing: -0.01em;
   }
   .badge.apt { background: var(--apt-bg); color: var(--apt-badge); }
   .badge.fac { background: var(--fac-bg); color: var(--fac-badge); }
   .badge.auc-hot { background: var(--auc-hot-bg); color: var(--auc-hot); }
-  .badge.auc-warm { background: var(--auc-warm-bg); color: var(--auc-warm); }
   .badge.auc-none { background: var(--surface-sub); color: var(--text-muted); }
 
-  .card-title {
-    margin: 0;
-    font-size: 17px;
+  .sum-name {
+    font-size: 14.5px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .card-addr {
-    margin-top: 3px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-
-  .price-hero {
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .price-main .label {
+  .sum-sub {
     font-size: 11.5px;
     color: var(--text-muted);
-    font-weight: 600;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .price-main .val {
-    font-size: 21px;
+
+  .sum-right {
+    text-align: right;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sum-price {
+    font-size: 15.5px;
     font-weight: 800;
     color: var(--accent);
     font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
     letter-spacing: -0.02em;
   }
-  .price-sub {
-    text-align: right;
+  .sum-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chev {
     font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+  }
+  .card.open .chev {
+    transform: rotate(180deg);
+  }
+
+  .card-detail {
+    display: none;
+    padding: 0 13px 13px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-detail {
+    display: block;
+  }
+
+  .addr-line {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .meta-chips {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .meta-chip {
+    font-size: 11px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 7px;
     color: var(--text-sub);
   }
-  .price-sub div + div { margin-top: 2px; }
 
   .section-title {
-    margin: 14px 0 8px;
-    font-size: 12.5px;
+    margin: 11px 0 6px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--text-sub);
     display: flex;
     justify-content: space-between;
-    align-items: center;
   }
 
   .tx-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .tx-table th {
     text-align: left;
     font-weight: 600;
     color: var(--text-muted);
-    padding: 6px 4px;
+    padding: 4px 3px;
     border-bottom: 1px solid var(--border);
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .tx-table th.num, .tx-table td.num { text-align: right; }
   .tx-table td {
-    padding: 7px 4px;
+    padding: 5px 3px;
     border-bottom: 1px solid var(--border);
     font-variant-numeric: tabular-nums;
   }
   .tx-table tr:last-child td { border-bottom: none; }
   .tx-date {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--text-muted);
     white-space: nowrap;
   }
@@ -288,9 +295,9 @@
   }
 
   .auc-box {
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-size: 12.5px;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
     border: 1px solid var(--border);
     background: var(--surface-sub);
   }
@@ -298,114 +305,61 @@
     background: var(--auc-hot-bg);
     border-color: rgba(220, 38, 38, 0.28);
   }
-  .auc-box.warm {
-    background: var(--auc-warm-bg);
-    border-color: rgba(217, 119, 6, 0.28);
-  }
-  .auc-item + .auc-item {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border);
-  }
   .auc-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .auc-case {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
   }
   .auc-meta {
     color: var(--text-sub);
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 11.5px;
+    line-height: 1.45;
   }
   .auc-warn {
-    margin-top: 4px;
-    font-size: 11.5px;
+    margin-top: 3px;
+    font-size: 11px;
     color: var(--auc-hot);
     font-weight: 600;
   }
 
-  .memo-row {
-    margin-top: 12px;
-    display: flex;
-    gap: 6px;
-  }
   .memo-input {
-    flex: 1;
-    min-width: 0;
+    margin-top: 9px;
+    width: 100%;
     border: 1px solid var(--border);
     background: var(--surface-sub);
     color: var(--text);
     border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 12.5px;
+    padding: 6px 9px;
+    font-size: 12px;
     font-family: inherit;
   }
   .memo-input::placeholder { color: var(--text-muted); }
 
-  .card-foot {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
   .ext-links {
+    margin-top: 9px;
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
   }
   .ext-link {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--accent);
     text-decoration: none;
   }
-  .ext-link:hover { text-decoration: underline; }
 
-  .prompt-bar {
-    margin-top: 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    box-shadow: var(--shadow);
-  }
-  .prompt-bar p {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--text-sub);
-  }
-  .btn-ask {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 9px;
-    white-space: nowrap;
-  }
   .footer-note {
-    margin-top: 14px;
-    font-size: 11.5px;
+    margin-top: 12px;
+    font-size: 11px;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.45;
   }
 </style>
 </head>
@@ -413,44 +367,23 @@
 <div class="wrap">
   <header>
     <div class="top-row">
-      <div class="title-block">
-        <h1>관심단지 실거래 · 경매</h1>
-        <div class="sub">기준일 2026-12-16 · 국토교통부 실거래 &amp; 법원경매 공개자료</div>
-      </div>
-    </div>
-
-    <div class="summary-strip">
-      <div class="stat-box">
-        <div class="stat-label">관심 단지</div>
-        <div class="stat-val">5곳</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">진행 중 경매</div>
-        <div class="stat-val hot">3건</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">최근 거래</div>
-        <div class="stat-val">26.12.04</div>
-      </div>
+      <h1>관심단지 실거래 · 경매</h1>
+      <div class="sub">2026-12-16 · 경매 2회+ 유찰만</div>
     </div>
 
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-filter="all">전체 (5)</button>
       <button class="tab-btn" data-filter="apt">아파트 (3)</button>
-      <button class="tab-btn" data-filter="fac">지식산업센터 (2)</button>
-      <button class="tab-btn" data-filter="auction">경매 진행중 (2곳)</button>
+      <button class="tab-btn" data-filter="fac">지산 (2)</button>
+      <button class="tab-btn" data-filter="auction">2회+ 유찰 (1)</button>
     </div>
   </header>
 
-  <div class="grid" id="cards"></div>
-
-  <div class="prompt-bar">
-    <p>공공데이터포털 무료 API 키를 발급해 연동하면 매일 최신 실거래가로 자동 갱신할 수 있어요. 연동을 원하시면 피클 앱에서 “관심단지 API 키 연동”이라고 말씀해 주세요.</p>
-  </div>
+  <div class="list" id="cards"></div>
 
   <div class="footer-note">
-    · 실거래가 출처: 국토교통부 실거래가 공개시스템 (계약 후 최대 30일 신고 기한으로 최근 거래는 순차 반영)<br>
-    · 경매 출처: 대법원 법원경매정보 공개자료 요약 (입찰 전 매각물건명세서·등기부 원문 재확인 권장)
+    · 단지를 누르면 최근 실거래 5건과 경매 상세가 펼쳐집니다. (매일 오전 9시 자동 갱신)<br>
+    · 출처: 국토교통부 실거래가 공개시스템 · 대법원 법원경매정보 (2회 유찰 이상만 표시)
   </div>
 </div>
 
@@ -460,14 +393,14 @@ const COMPLEXES = [
     id: 'geomdan-hanshin',
     category: 'apt',
     badgeLabel: '아파트 · 84㎡ 통합',
-    name: '검단신도시 한신더휴캐널파크',
-    targetType: '전용 84㎡ (84A · 84B 통합)',
+    name: '검단 한신더휴캐널파크',
+    shortSub: '전용 84㎡ (84A·84B) · 당하동',
     addr: '인천 검단구 당하동 1254-1 (이음3로 125) · 936세대 · 2021년 준공',
-    heroLabel: '최근 실거래 (84B · 24층)',
     heroPrice: '6억 4,500만',
-    heroMeta: ['2026-12-04 계약', '전세 최근 2억 9,200만 (전세가율 약 55%)', '1년 84㎡ 중앙값 6억 3,500만'],
+    heroDate: '26.12.04 · 24층',
+    heroMeta: ['전세 2억 9,200만 (55%)', '1년 84㎡ 중앙값 6억 3,500만'],
     hasActiveAuction: false,
-    auctionStatusText: '진행 중 0건',
+    auctionStatusText: '경매 0건',
     auctionBadgeClass: 'auc-none',
     txColumns: ['계약일', '전용/타입', '층', '거래가'],
     txRows: [
@@ -480,29 +413,29 @@ const COMPLEXES = [
     auctions: [
       {
         hot: false,
-        caseNo: '2026타경502040 (종결·낙찰)',
-        tag: '최근 낙찰 사례',
-        detail: '1107동 601호 · 전용 84.16㎡ · 감정가 6억 2,900만 → 2차(26.11.17) 11명 응찰, 5억 8,350만(93%) 낙찰',
+        caseNo: '2회 유찰 이상 물건 없음',
+        tag: '기준: 2회+ 유찰',
+        detail: '현재 2회 이상 유찰된 진행 물건이 없습니다. (참고: 1107동 601호 26.11.17 5억 8,350만 낙찰 종결)',
         warn: ''
       }
     ],
     links: [
-      { label: '실거래 상세 보기 ↗', url: 'https://theibtime.com/apt/c/6816' },
+      { label: '실거래 상세 ↗', url: 'https://theibtime.com/apt/c/6816' },
       { label: '대법원 경매 ↗', url: 'https://www.courtauction.go.kr' }
     ]
   },
   {
     id: 'songdo-hillstate5',
     category: 'apt',
-    badgeLabel: '아파트 · 분양권',
+    badgeLabel: '아파트 · 105B 분양권',
     name: '힐스테이트 레이크 송도 5차',
-    targetType: '105B (전용 105.73㎡) · 2028.06 입주 예정',
-    addr: '인천 연수구 송도동 399-13 · 722세대 · 현대건설',
-    heroLabel: '최근 분양권 거래 (105B · 19층)',
+    shortSub: '105B (2028.06 입주) · 송도동',
+    addr: '인천 연수구 송도동 399-13 · 722세대 · 2028.06 입주 예정',
     heroPrice: '11억 5,822만',
-    heroMeta: ['2026-08-07 계약 (피 +4,482만)', '105B 최고 분양가 11억 1,340만', '참고: 105A 26.10.06 11억 7,840만'],
+    heroDate: '26.08.07 · 피+4,482',
+    heroMeta: ['105B 분양가 11억 1,340만', '참고: 105A 26.10.06 11억 7,840만'],
     hasActiveAuction: false,
-    auctionStatusText: '미준공 · 경매 없음',
+    auctionStatusText: '경매 없음',
     auctionBadgeClass: 'auc-none',
     txColumns: ['계약일', '타입', '층', '거래가 (P)'],
     txRows: [
@@ -529,15 +462,15 @@ const COMPLEXES = [
     id: 'unjeong-jeil',
     category: 'apt',
     badgeLabel: '아파트 · 59A',
-    name: '운정 별하람마을1단지 제일풍경채 그랑퍼스트',
-    targetType: '59A (전용 59.9㎡) · 1,926세대',
-    addr: '경기 파주시 와동동 1664-417 (가람로 113) · 2023.12 준공',
-    heroLabel: '최근 실거래 (59.9㎡ · 12층)',
+    name: '운정 제일풍경채 그랑퍼스트',
+    shortSub: '별하람마을1단지 59A · 와동동',
+    addr: '경기 파주시 와동동 1664-417 · 1,926세대 · 2023.12 준공',
     heroPrice: '3억 9,500만',
-    heroMeta: ['2026-11-30 계약', '59㎡ 1년 최고 4억 2,000만', '전세 중위 2억 5,000만 (전세가율 64%)'],
-    hasActiveAuction: true,
-    auctionStatusText: '경매 1건 · 내일(12/17)',
-    auctionBadgeClass: 'auc-hot',
+    heroDate: '26.11.30 · 12층',
+    heroMeta: ['59㎡ 1년 최고 4억 2,000만', '전세 중위 2억 5,000만 (64%)'],
+    hasActiveAuction: false,
+    auctionStatusText: '경매 0건',
+    auctionBadgeClass: 'auc-none',
     txColumns: ['계약일', '전용', '층', '거래가'],
     txRows: [
       ['26.11.30', '59.9㎡', '12층', '3억 9,500만'],
@@ -548,31 +481,30 @@ const COMPLEXES = [
     ],
     auctions: [
       {
-        hot: true,
-        caseNo: '2026타경4100 (고양지원 15계)',
-        tag: 'D-1 · 12/17 10:00',
-        detail: '107동 1305호 · 전용 84.94㎡ · 1차 신건 감정가/최저가 5억 5,900만(100%) · 유찰 시 2차 3억 9,130만(70%)',
-        warn: '참고: 84㎡ 매물이며 대지권 미등기(취득세 납부 확인) · 임차인 1명(대항력 없음)'
+        hot: false,
+        caseNo: '2회 유찰 이상 물건 없음',
+        tag: '기준: 2회+ 유찰',
+        detail: '현재 2회 이상 유찰된 진행 물건이 없습니다. (신건 · 1회 유찰 제외)',
+        warn: ''
       }
     ],
     links: [
-      { label: '실거래 상세 ↗', url: 'https://apt.appletong.com/gyeonggi/apt/%ED%8C%8C%EC%A3%BC%EC%8B%9C/%EC%99%80%EB%8F%99%EB%8F%99-%EB%B3%84%ED%95%98%EB%9E%8C%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%A0%9C%EC%9D%BC%ED%92%8D%EA%B2%BD%EC%B1%84%EA%B7%B8%EB%9E%91%ED%8D%BC%EC%8A%A4%ED%8A%B8/' },
-      { label: '경매 상세 ↗', url: 'https://auctionnote.kr/auction/172180' }
+      { label: '실거래 상세 ↗', url: 'https://apt.appletong.com/gyeonggi/apt/%ED%8C%8C%EC%A3%BC%EC%8B%9C/%EC%99%80%EB%8F%99%EB%8F%99-%EB%B3%84%ED%95%98%EB%9E%8C%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%A0%9C%EC%9D%BC%ED%92%8D%EA%B2%BD%EC%B1%84%EA%B7%B8%EB%9E%91%ED%8D%BC%EC%8A%A4%ED%8A%B8/' }
     ]
   },
   {
     id: 'incheon-u1',
     category: 'fac',
-    badgeLabel: '지식산업센터 · 공장동',
+    badgeLabel: '지산 · 공장동',
     name: '인천테크노밸리 U1센터',
-    targetType: '공장 호실 기준 · 최근 평당 중앙값 1,143만',
+    shortSub: '공장 평당 중앙값 1,143만 · 갈산동',
     addr: '인천 부평구 주부토로 236 (갈산동 94) · 2021.12 준공 · 2,208실',
-    heroLabel: '최근 공장 실거래 (3층 · 32.6평)',
     heroPrice: '4억 3,500만',
-    heroMeta: ['2026-11-24 계약 (평당 1,333만)', '공장 호실 1년 거래 16건', '2026 공시지가 164.1만/㎡ (+1.0%)'],
+    heroDate: '26.11.24 · 32.6평',
+    heroMeta: ['공장 평당 중앙값 1,143만', '2026 공시지가 164.1만/㎡'],
     hasActiveAuction: true,
-    auctionStatusText: '경매 2건 진행',
-    auctionBadgeClass: 'auc-warm',
+    auctionStatusText: '2회 유찰 1건',
+    auctionBadgeClass: 'auc-hot',
     txColumns: ['계약일', '층/용도', '전용(평)', '거래가 (평당)'],
     txRows: [
       ['26.11.24', '3층 공장', '107.9㎡ (32.6)', '4억 3,500만 (1,333만)'],
@@ -588,13 +520,6 @@ const COMPLEXES = [
         tag: '2회 유찰 · 49%',
         detail: '1층 B동 199호 (근린시설 · 전용 22.9㎡) · 감정가 3억 6,200만 → 최저가 1억 7,738만 · 2027.01.18 예정',
         warn: '주의: 근린시설 호실이며 대항력 있는 임차인 1명 있음 (권리 인수 확인 필요)'
-      },
-      {
-        hot: false,
-        caseNo: '2025타경1319 (인천지법 5계)',
-        tag: '12/15 2차 결과 대기',
-        detail: '1층 A동 129호 (근린시설 · 전용 38.67㎡) · 감정가 7억 1,500만 → 2차 최저가 5억 50만 (70%)',
-        warn: ''
       }
     ],
     links: [
@@ -605,15 +530,15 @@ const COMPLEXES = [
   {
     id: 'namkwang-centrex',
     category: 'fac',
-    badgeLabel: '지식산업센터 · 공장동',
+    badgeLabel: '지산 · 공장동',
     name: '인천 남광센트렉스',
-    targetType: '공장 호실 기준 · 최근 평당 중앙값 786만',
+    shortSub: '공장 평당 중앙값 786만 · 청천동',
     addr: '인천 부평구 부평대로 301 (청천동 440-4) · 2008.02 준공 · 275실',
-    heroLabel: '최근 공장 실거래 (62.3평)',
     heroPrice: '5억 500만',
-    heroMeta: ['2026-11-18 계약 (평당 810만)', '최근 공장 실거래 13건 (중앙값 786만/평)', '2026 공시지가 197.1만/㎡'],
+    heroDate: '26.11.18 · 62.3평',
+    heroMeta: ['공장 평당 중앙값 786만', '2026 공시지가 197.1만/㎡'],
     hasActiveAuction: false,
-    auctionStatusText: '진행 중 0건',
+    auctionStatusText: '경매 0건',
     auctionBadgeClass: 'auc-none',
     txColumns: ['계약일', '층/용도', '전용(평)', '거래가 (평당)'],
     txRows: [
@@ -626,9 +551,9 @@ const COMPLEXES = [
     auctions: [
       {
         hot: false,
-        caseNo: '2025타경506315 (종결·낙찰)',
-        tag: '최근 낙찰 사례',
-        detail: '9층 908호 · 전용 295.91㎡(89.5평) · 감정가 7억 5,200만 → 2차(26.04.09) 5억 4,030만(71.9%) 낙찰',
+        caseNo: '2회 유찰 이상 물건 없음',
+        tag: '기준: 2회+ 유찰',
+        detail: '현재 2회 이상 유찰된 진행 물건이 없습니다. (참고: 9층 908호 26.04.09 5억 4,030만 낙찰 종결)',
         warn: ''
       }
     ],
@@ -640,6 +565,7 @@ const COMPLEXES = [
 ];
 
 let currentFilter = 'all';
+const openIds = new Set();
 
 function renderCards() {
   const container = document.getElementById('cards');
@@ -651,73 +577,69 @@ function renderCards() {
 
   container.innerHTML = filtered.map(c => {
     const memoVal = localStorage.getItem('memo:' + c.id) || '';
+    const isOpen = openIds.has(c.id);
     return `
-      <article class="card">
-        <div class="card-head">
-          <div>
-            <div class="badges">
+      <article class="card ${isOpen ? 'open' : ''}" data-id="${c.id}">
+        <button class="card-summary" type="button" aria-expanded="${isOpen}">
+          <div class="sum-left">
+            <div class="sum-badges">
               <span class="badge ${c.category}">${c.badgeLabel}</span>
               <span class="badge ${c.auctionBadgeClass}">${c.auctionStatusText}</span>
             </div>
-            <h2 class="card-title">${c.name}</h2>
-            <div class="card-addr">${c.addr}</div>
+            <div class="sum-name">${c.name}</div>
+            <div class="sum-sub">${c.shortSub}</div>
           </div>
-        </div>
+          <div class="sum-right">
+            <div>
+              <div class="sum-price">${c.heroPrice}</div>
+              <div class="sum-date">${c.heroDate}</div>
+            </div>
+            <span class="chev">▾</span>
+          </div>
+        </button>
 
-        <div class="price-hero">
-          <div class="price-main">
-            <div class="label">${c.heroLabel}</div>
-            <div class="val">${c.heroPrice}</div>
+        <div class="card-detail">
+          <div class="addr-line">${c.addr}</div>
+          <div class="meta-chips">
+            ${c.heroMeta.map(m => `<span class="meta-chip">${m}</span>`).join('')}
           </div>
-          <div class="price-sub">
-            ${c.heroMeta.map(m => `<div>${m}</div>`).join('')}
-          </div>
-        </div>
 
-        <div class="section-title">
-          <span>최근 실거래 내역</span>
-          <span style="font-weight:500;color:var(--text-muted);font-size:11.5px;">${c.targetType}</span>
-        </div>
-        <table class="tx-table">
-          <thead>
-            <tr>
-              <th>${c.txColumns[0]}</th>
-              <th>${c.txColumns[1]}</th>
-              <th>${c.txColumns[2]}</th>
-              <th class="num">${c.txColumns[3]}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${c.txRows.map(r => `
+          <div class="section-title"><span>최근 실거래 5건</span></div>
+          <table class="tx-table">
+            <thead>
               <tr>
-                <td class="tx-date">${r[0]}</td>
-                <td>${r[1]}</td>
-                <td>${r[2]}</td>
-                <td class="num tx-price">${r[3]}</td>
+                <th>${c.txColumns[0]}</th>
+                <th>${c.txColumns[1]}</th>
+                <th>${c.txColumns[2]}</th>
+                <th class="num">${c.txColumns[3]}</th>
               </tr>
-            `).join('')}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${c.txRows.map(r => `
+                <tr>
+                  <td class="tx-date">${r[0]}</td>
+                  <td>${r[1]}</td>
+                  <td>${r[2]}</td>
+                  <td class="num tx-price">${r[3]}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
 
-        <div class="section-title"><span>경매 현황</span></div>
-        <div class="auc-box ${c.hasActiveAuction ? (c.auctionBadgeClass === 'auc-hot' ? 'hot' : 'warm') : ''}">
-          ${c.auctions.map(a => `
-            <div class="auc-item">
+          <div class="section-title"><span>경매 현황 (2회+ 유찰)</span></div>
+          <div class="auc-box ${c.hasActiveAuction ? 'hot' : ''}">
+            ${c.auctions.map(a => `
               <div class="auc-top">
                 <span class="auc-case">${a.caseNo}</span>
-                <span style="font-size:11.5px;color:${a.hot ? 'var(--auc-hot)' : 'var(--text-muted)'};">${a.tag}</span>
+                <span style="font-size:11px;color:${a.hot ? 'var(--auc-hot)' : 'var(--text-muted)'};">${a.tag}</span>
               </div>
               <div class="auc-meta">${a.detail}</div>
               ${a.warn ? `<div class="auc-warn">${a.warn}</div>` : ''}
-            </div>
-          `).join('')}
-        </div>
+            `).join('')}
+          </div>
 
-        <div class="memo-row">
           <input class="memo-input" type="text" data-id="${c.id}" value="${memoVal.replace(/"/g, '&quot;')}" placeholder="내 메모 · 목표 매수가 기록..." />
-        </div>
 
-        <div class="card-foot">
           <div class="ext-links">
             ${c.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
           </div>
@@ -725,6 +647,22 @@ function renderCards() {
       </article>
     `;
   }).join('');
+
+  container.querySelectorAll('.card-summary').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const id = card.dataset.id;
+      if (openIds.has(id)) {
+        openIds.delete(id);
+        card.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        openIds.add(id);
+        card.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 
   container.querySelectorAll('.memo-input').forEach(inp => {
     inp.addEventListener('input', e => {
