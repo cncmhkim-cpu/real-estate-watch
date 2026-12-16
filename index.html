@@ -372,10 +372,10 @@
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-filter="all">전체 (5)</button>
-      <button class="tab-btn" data-filter="apt">아파트 (3)</button>
+      <button class="tab-btn active" data-filter="all">전체 (6)</button>
+      <button class="tab-btn" data-filter="apt">아파트 (4)</button>
       <button class="tab-btn" data-filter="fac">지산 (2)</button>
-      <button class="tab-btn" data-filter="auction">2회+ 유찰 (1)</button>
+      <button class="tab-btn" data-filter="auction">2회+ 유찰 (2)</button>
     </div>
   </header>
 
@@ -490,6 +490,41 @@ const COMPLEXES = [
     ],
     links: [
       { label: '실거래 상세 ↗', url: 'https://apt.appletong.com/gyeonggi/apt/%ED%8C%8C%EC%A3%BC%EC%8B%9C/%EC%99%80%EB%8F%99%EB%8F%99-%EB%B3%84%ED%95%98%EB%9E%8C%EB%A7%88%EC%9D%841%EB%8B%A8%EC%A7%80%EC%A0%9C%EC%9D%BC%ED%92%8D%EA%B2%BD%EC%B1%84%EA%B7%B8%EB%9E%91%ED%8D%BC%EC%8A%A4%ED%8A%B8/' }
+    ]
+  },
+  {
+    id: 'songdo-artwin',
+    category: 'apt',
+    badgeLabel: '아파트 · 송도',
+    name: '송도 아트윈 푸르지오',
+    shortSub: '전용 84.98㎡(주력) · 송도동',
+    addr: '인천 연수구 인천타워대로 253-25 (송도동 33-1) · 999세대 · 2015.08 준공',
+    heroPrice: '8억 1,000만',
+    heroDate: '26.11.28 · 33층',
+    heroMeta: ['85㎡ 중앙값 8억 2,000만', '전세 중앙값 4억 3,000만 (52%)'],
+    hasActiveAuction: true,
+    auctionStatusText: '2회 유찰 1건',
+    auctionBadgeClass: 'auc-hot',
+    txColumns: ['계약일', '전용', '층', '거래가'],
+    txRows: [
+      ['26.11.28', '84.98㎡', '33층', '8억 1,000만'],
+      ['26.11.18', '84.98㎡', '17층', '8억 3,000만'],
+      ['26.11.09', '84.97㎡', '12층', '8억 3,500만'],
+      ['26.11.07', '114.95㎡', '11층', '10억 1,800만'],
+      ['26.11.07', '84.98㎡', '10층', '8억 3,000만']
+    ],
+    auctions: [
+      {
+        hot: true,
+        caseNo: '2025타경974 (인천지법)',
+        tag: '2회 유찰 · 49%',
+        detail: '102동 55층 5503호 (전용 136.91㎡ · 59평형) · 감정가 17억 1,700만 → 최저가 8억 4,133만 · 2027.01.22 예정',
+        warn: '참고: 3·4차 기일 변경 후 5차 재진행 (입찰보증금 8,413만)'
+      }
+    ],
+    links: [
+      { label: '실거래 상세 ↗', url: 'https://songdo.life/apartments/songdo-artwin-prugio' },
+      { label: '경매 2025타경974 ↗', url: 'https://auctioning.co.kr/main/detail_prem.php?docid=B0002402025013000097411' }
     ]
   },
   {
