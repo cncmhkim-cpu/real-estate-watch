@@ -92,13 +92,31 @@
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
   }
 
+  .tabs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
   .tabs {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
+  .sort-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent);
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   .tab-btn {
     flex: 0 0 auto;
     border: 1px solid var(--border);
@@ -371,11 +389,14 @@
       <div class="sub">2026-12-16 · 경매 2회+ 유찰만</div>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-filter="all">전체 (6)</button>
-      <button class="tab-btn" data-filter="apt">아파트 (4)</button>
-      <button class="tab-btn" data-filter="fac">지산 (2)</button>
-      <button class="tab-btn" data-filter="auction">2회+ 유찰 (2)</button>
+    <div class="tabs-row">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all">전체 (6)</button>
+        <button class="tab-btn" data-filter="apt">아파트 (4)</button>
+        <button class="tab-btn" data-filter="fac">지산 (2)</button>
+        <button class="tab-btn" data-filter="auction">2회+ 유찰 (2)</button>
+      </div>
+      <button class="sort-btn" id="sortBtn" type="button">높은가격순 ↓</button>
     </div>
   </header>
 
@@ -600,7 +621,18 @@ const COMPLEXES = [
 ];
 
 let currentFilter = 'all';
+let sortOrder = 'desc';
 const openIds = new Set();
+
+function parsePriceMan(str) {
+  let total = 0;
+  const eok = str.match(/(\d+)\s*억/);
+  if (eok) total += parseInt(eok[1], 10) * 10000;
+  const rest = eok ? str.slice(eok.index + eok[0].length) : str;
+  const man = rest.replace(/,/g, '').match(/(\d+)/);
+  if (man) total += parseInt(man[1], 10);
+  return total;
+}
 
 function renderCards() {
   const container = document.getElementById('cards');
@@ -608,6 +640,9 @@ function renderCards() {
     if (currentFilter === 'all') return true;
     if (currentFilter === 'auction') return c.hasActiveAuction;
     return c.category === currentFilter;
+  }).sort((a, b) => {
+    const diff = parsePriceMan(a.heroPrice) - parsePriceMan(b.heroPrice);
+    return sortOrder === 'desc' ? -diff : diff;
   });
 
   container.innerHTML = filtered.map(c => {
@@ -713,6 +748,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     currentFilter = btn.dataset.filter;
     renderCards();
   });
+});
+
+document.getElementById('sortBtn').addEventListener('click', () => {
+  sortOrder = sortOrder === 'desc' ? 'asc' : 'desc';
+  document.getElementById('sortBtn').textContent = sortOrder === 'desc' ? '높은가격순 ↓' : '낮은가격순 ↑';
+  renderCards();
 });
 
 renderCards();
