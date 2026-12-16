@@ -391,8 +391,8 @@
 
     <div class="tabs-row">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="all">전체 (6)</button>
-        <button class="tab-btn" data-filter="apt">아파트 (4)</button>
+        <button class="tab-btn active" data-filter="all">전체 (7)</button>
+        <button class="tab-btn" data-filter="apt">아파트 (5)</button>
         <button class="tab-btn" data-filter="fac">지산 (2)</button>
         <button class="tab-btn" data-filter="auction">2회+ 유찰 (2)</button>
       </div>
@@ -546,6 +546,41 @@ const COMPLEXES = [
     links: [
       { label: '실거래 상세 ↗', url: 'https://songdo.life/apartments/songdo-artwin-prugio' },
       { label: '경매 2025타경974 ↗', url: 'https://auctioning.co.kr/main/detail_prem.php?docid=B0002402025013000097411' }
+    ]
+  },
+  {
+    id: 'geomdan-woomi-classone',
+    category: 'apt',
+    badgeLabel: '아파트 · 검단',
+    name: '신검단중앙역 우미린 클래스원',
+    shortSub: '인천 검단구 불로동 · 875세대',
+    addr: '인천 검단구 불로동 AB17BL · 875세대 · 2025.09 준공',
+    heroPrice: '8억 2,000만',
+    heroDate: '26.03.03 · 12층',
+    heroMeta: ['전세 시세 3억 7,551만 (57%)', '매매 호가 최저 8억 3,000만'],
+    hasActiveAuction: false,
+    auctionStatusText: '경매 0건',
+    auctionBadgeClass: 'auc-none',
+    txColumns: ['계약일', '전용', '층', '거래가'],
+    txRows: [
+      ['26.03.03', '84.9㎡', '12층', '8억 2,000만'],
+      ['26.02.03', '85.0㎡', '8층', '5억 500만'],
+      ['25.12.30', '85.0㎡', '8층', '4억 8,977만'],
+      ['25.11.21', '85.0㎡', '22층', '4억 9,300만'],
+      ['25.11.12', '84.9㎡', '16층', '5억 780만']
+    ],
+    auctions: [
+      {
+        hot: false,
+        caseNo: '2회 유찰 이상 물건 없음',
+        tag: '기준: 2회+ 유찰',
+        detail: '현재 2회 이상 유찰된 진행 물건이 없습니다.',
+        warn: ''
+      }
+    ],
+    links: [
+      { label: '실거래 상세 ↗', url: 'https://m.richgo.ai/realty/danji/a1dIrEb' },
+      { label: '대법원 경매 ↗', url: 'https://www.courtauction.go.kr' }
     ]
   },
   {
