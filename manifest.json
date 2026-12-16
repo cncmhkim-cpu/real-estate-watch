@@ -1,0 +1,20 @@
+{
+  "name": "관심단지 실거래 · 경매",
+  "short_name": "관심단지",
+  "description": "관심 단지의 국토교통부 실거래가와 법원경매 진행 현황을 한 화면에서 봅니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5f7",
+  "theme_color": "#f4f5f7",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
