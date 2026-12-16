@@ -391,8 +391,8 @@
 
     <div class="tabs-row">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="all">전체 (7)</button>
-        <button class="tab-btn" data-filter="apt">아파트 (5)</button>
+        <button class="tab-btn active" data-filter="all">전체 (8)</button>
+        <button class="tab-btn" data-filter="apt">아파트 (6)</button>
         <button class="tab-btn" data-filter="fac">지산 (2)</button>
         <button class="tab-btn" data-filter="auction">2회+ 유찰 (2)</button>
       </div>
@@ -580,6 +580,40 @@ const COMPLEXES = [
     ],
     links: [
       { label: '실거래 상세 ↗', url: 'https://m.richgo.ai/realty/danji/a1dIrEb' },
+      { label: '대법원 경매 ↗', url: 'https://www.courtauction.go.kr' }
+    ]
+  },
+  {
+    id: 'geomdan-urban-centro',
+    category: 'apt',
+    badgeLabel: '아파트 · 검단',
+    name: 'e편한세상 검단 어반센트로',
+    shortSub: '인천 검단구 당하동 · 822세대',
+    addr: '인천 검단구 당하동 223-1 (이음3로 101) · 822세대 · 2024년 준공',
+    heroPrice: '5억 0,000만',
+    heroDate: '26.10.12 · 2층',
+    heroMeta: ['12개월 평균 매매 5억 3,825만', '전세가율 46% · 매물 최저 5억 1,500만'],
+    hasActiveAuction: false,
+    auctionStatusText: '경매 0건',
+    auctionBadgeClass: 'auc-none',
+    txColumns: ['계약일', '전용', '층', '거래가'],
+    txRows: [
+      ['26.10.12', '59.99㎡', '2층', '5억 0,000만'],
+      ['26.07.26', '59.98㎡', '5층', '5억 4,800만'],
+      ['26.05.12', '59.99㎡', '8층', '5억 6,000만'],
+      ['26.03.17', '59.66㎡', '5층', '5억 4,500만']
+    ],
+    auctions: [
+      {
+        hot: false,
+        caseNo: '2회 유찰 이상 물건 없음',
+        tag: '기준: 2회+ 유찰',
+        detail: '현재 2회 이상 유찰된 진행 물건이 없습니다. (참고: 1407동 502호 26.01.12 4억 4,600만 낙찰 종결)',
+        warn: ''
+      }
+    ],
+    links: [
+      { label: '실거래 상세 ↗', url: 'https://eolmazip.com/complex/2329515' },
       { label: '대법원 경매 ↗', url: 'https://www.courtauction.go.kr' }
     ]
   },
